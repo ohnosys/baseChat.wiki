@@ -1,26 +1,37 @@
 # HTTP
+
 Request / Response 型のアーキテクチャ
-・要求に対して応答を返す様式
-・server側からClientに直接送信ができない（ClientがFireWallの背後にいるため）
+
+要求に対して応答を返す様式
+
+server側からClientに直接送信ができない（ClientがFireWallの背後にいるため）
 
 # 接続方法の特徴
 
 ## 接続の継続性
 
 ### Ajax
+
 接続一回に対して、情報の取得処理は多くて１回
+
 Clientは定期的にServerに接続を行う（ポーリング）
 
 ### Comet
+
 Serverは応答を返すのをできるだけ引き延ばす（ロングポーリング）
+
 WebServerの本来の動作に反する（リクエストに対してできるだけ早くレスポンスを返すのが本来の動作では）
+
 引き延ばせる時間に上限があるため再接続が必要
 
 ### Websocket
+
 一度接続してしまえば繋ぎっぱなしにできる
+
 接続が切れない限り再接続が不要
 
 ## 接続処理のコスト
+
 接続処理は負荷が高い（通信したい情報に対してHTTP Headerが大きい）
 
 AjaxとCometでは高頻度 / Websocketでは1回のみ
@@ -28,35 +39,57 @@ AjaxとCometでは高頻度 / Websocketでは1回のみ
 ## 双方向性とリアルタイム性
 
 ### Ajax
+
 Client側からのみリアルタイムに送信が可能
+
 Server側の情報はClientが取得しに行く必要がある
+
 Server側に届いた情報をClientに即時反映できない
+
 Client側からの送信は別処理として書くことが多い
 
 ### Comet
+
 Server側からリアルタイムに送信が可能
+
 Clientからの送信はAjaxで別に行う（Cometのみで双方向通信する方法もありますが、話を単純化するために省略）
 
 ### Websocket
+
 Server / Clientの双方からリアルタイムに送信が可能
+
 接続の確立はClientから行う必要がある
 
 # WebsocketとHTTPの関係
+
 利用するPort番号はHTTP/HTTPSと同じ（80番と443番）
+
 接続処理にHTTPを使う
+
 接続時のヘッダはほぼHTTP
+
 セキュアなWebsocketをつかうと更に通過しやすい（Body部が隠匿されるため）
+
 Upgradeという処理を経てWebsocketに変更
+
 ネットワーク機器からはHTTPに見える
+
 ネットワークの設定変更の必要がほとんどない
+
 ただし、脆弱性対策のためHTTPとの互換性が若干低下
 
 # Websocketとブラウザの関係
+
 HTML5関連技術として策定されている
+
 各ブラウザはWebsocketへの対応を進めている
+
 ブラウザ上のJavaScriptからもAPI経由で使える
+
 バイナリも扱える
+
 標準仕様で双方向通信ができるのはWebscketが初
+
 ウェブアプリケーションの通信部分の基礎になる可能性
 
 
